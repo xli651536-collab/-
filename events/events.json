@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T02:08:30+08:00",
+  "updated": "2026-12-12T08:20:29+08:00",
   "events": [
     {
       "id": "ff-202612091900-usd-federal-funds-rate",
@@ -132,6 +132,16 @@
       "source": "calendar"
     },
     {
+      "id": "ai-be27cfcd132b",
+      "start": "2026-12-15T09:00:00+08:00",
+      "impact": "medium",
+      "title": "美国对量子及半导体技术新出口管制生效",
+      "note": "美国自12月15日起对量子计算、半导体相关技术实施新出口管制。此举属中美科技博弈延续，可能影响相关科技股及对华供应链情绪，间接波及风险偏好，但对加密货币直接影响有限，需关注后续反制措施。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptobriefing.com/us-imposes-export-controls-on-quantum-semiconductor-tech-starting-dec-15/",
+      "source": "news"
+    },
+    {
       "id": "ai-6fe6c377352f",
       "start": "2026-12-19T09:00:00+08:00",
       "impact": "medium",
@@ -149,6 +159,16 @@
       "note": "美国官员Raskin要求SpaceXSI和QTS在12月21日前披露其数据中心保密协议（NDA）细节。此举可能加大对AI基础设施行业的监管审查力度，影响相关科技公司运营透明度和市场信心，需关注披露内容是否涉及重大合规或安全问题。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "https://cryptobriefing.com/raskin-spacexsi-qts-data-center-ndas/",
+      "source": "news"
+    },
+    {
+      "id": "ai-55af222c49d5",
+      "start": "2026-12-25T09:00:00+08:00",
+      "impact": "high",
+      "title": "比特币期权41%未平仓量到期",
+      "note": "Coinbase数据显示，41%的比特币期权未平仓合约将于12月25日到期。大规模期权到期常伴随波动率上升和最大痛点价格附近的价格引力效应，临近日期需警惕BTC出现异常波动或流动性变薄导致的插针行情。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
       "source": "news"
     }
   ]
