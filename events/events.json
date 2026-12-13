@@ -1,46 +1,6 @@
 {
-  "updated": "2026-12-13T00:52:56+08:00",
+  "updated": "2026-12-13T08:20:39+08:00",
   "events": [
-    {
-      "id": "ff-202612091900-usd-federal-funds-rate",
-      "start": "2026-12-10T03:00:00+08:00",
-      "impact": "high",
-      "title": "🇺🇸 美联储联邦基金利率决议",
-      "note": "美联储公布12月利率决议，市场预期从4.00%加息25个基点至4.25%。若加息符合预期，影响多已被定价，关键看点阵图和措辞是否暗示明年春季继续加息。意外按兵不动会压低美元、利好风险资产，偏鹰则冲击美股和BTC。",
-      "detail": "Federal Funds Rate | 预期 4.25% | 前值 4.00%",
-      "link": "",
-      "source": "calendar"
-    },
-    {
-      "id": "ff-202612091900-usd-fomc-economic-projections",
-      "start": "2026-12-10T03:00:00+08:00",
-      "impact": "high",
-      "title": "🇺🇸 FOMC经济预测与点阵图",
-      "note": "FOMC季度经济预测，包含利率点阵图以及通胀、增长、失业率预测，与利率决议同时公布，无具体预期数值。重点看明年利率中位数是否显示继续加息。点阵偏鹰会推升美元和美债收益率，压制美股与BTC。",
-      "detail": "FOMC Economic Projections | 预期 - | 前值 -",
-      "link": "",
-      "source": "calendar"
-    },
-    {
-      "id": "ff-202612091900-usd-fomc-statement",
-      "start": "2026-12-10T03:00:00+08:00",
-      "impact": "high",
-      "title": "🇺🇸 FOMC利率声明",
-      "note": "FOMC随利率决议发布的政策声明，无数值预期。关注对通胀的描述是否升级，是否保留进一步紧缩的前瞻指引，以及委员投票是否出现分歧。措辞偏鹰会抬升美元，对BTC等风险资产不利。",
-      "detail": "FOMC Statement | 预期 - | 前值 -",
-      "link": "",
-      "source": "calendar"
-    },
-    {
-      "id": "ff-202612091930-usd-fomc-press-conference",
-      "start": "2026-12-10T03:30:00+08:00",
-      "impact": "high",
-      "title": "🇺🇸 FOMC主席新闻发布会",
-      "note": "决议公布半小时后召开，美联储主席回答记者提问。市场关注其对通胀成因、是否再次加息的表态。讲话带来的波动常大于声明本身，美股和BTC可能反复，需警惕措辞转向引发的急涨急跌。",
-      "detail": "FOMC Press Conference | 预期 - | 前值 -",
-      "link": "",
-      "source": "calendar"
-    },
     {
       "id": "ai-67273fc90f02",
       "start": "2026-12-10T09:00:00+08:00",
@@ -132,6 +92,16 @@
       "source": "calendar"
     },
     {
+      "id": "ai-a50d223a1bcf",
+      "start": "2026-12-14T09:00:00+08:00",
+      "impact": "medium",
+      "title": "特朗普在G20峰会签署越南贸易协议",
+      "note": "据CNBC报道,特朗普预计周一(12月14日)在佛罗里达G20峰会上签署美越贸易协议,并可能会见中国国家主席习近平。中美会晤若释放缓和信号,有利风险偏好;若无进展或出现关税升级,美股与BTC或承压。具体时间新闻未写明,需留意。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html",
+      "source": "news"
+    },
+    {
       "id": "ai-be27cfcd132b",
       "start": "2026-12-15T09:00:00+08:00",
       "impact": "medium",
@@ -139,6 +109,16 @@
       "note": "美国自12月15日起对量子计算、半导体相关技术实施新出口管制。此举属中美科技博弈延续，可能影响相关科技股及对华供应链情绪，间接波及风险偏好，但对加密货币直接影响有限，需关注后续反制措施。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "https://cryptobriefing.com/us-imposes-export-controls-on-quantum-semiconductor-tech-starting-dec-15/",
+      "source": "news"
+    },
+    {
+      "id": "ai-a794900e280f",
+      "start": "2026-12-17T09:00:00+08:00",
+      "impact": "medium",
+      "title": "美光科技公布财报",
+      "note": "美光宣布最高350亿美元股票回购,并将于12月17日发布财报。作为AI存储芯片龙头,其业绩与指引将影响纳斯达克及AI概念板块情绪,进而传导至BTC等风险资产。需警惕指引不及预期,以及当前市场对AI估值和增长放缓的担忧。新闻未写明具体公布时间。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptobriefing.com/micron-35-billion-share-buyback-earnings/",
       "source": "news"
     },
     {
