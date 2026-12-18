@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-17T08:20:32+08:00",
+  "updated": "2026-12-18T08:20:34+08:00",
   "events": [
-    {
-      "id": "ai-a50d223a1bcf",
-      "start": "2026-12-14T09:00:00+08:00",
-      "impact": "medium",
-      "title": "特朗普在G20峰会签署越南贸易协议",
-      "note": "据CNBC报道,特朗普预计周一(12月14日)在佛罗里达G20峰会上签署美越贸易协议,并可能会见中国国家主席习近平。中美会晤若释放缓和信号,有利风险偏好;若无进展或出现关税升级,美股与BTC或承压。具体时间新闻未写明,需留意。\n（新闻未给出具体时间，按当天 09:00 提醒）",
-      "detail": "",
-      "link": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html",
-      "source": "news"
-    },
     {
       "id": "ai-26a0726736f7",
       "start": "2026-12-15T09:00:00+08:00",
