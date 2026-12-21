@@ -1,36 +1,6 @@
 {
-  "updated": "2026-12-20T08:20:49+08:00",
+  "updated": "2026-12-21T08:20:51+08:00",
   "events": [
-    {
-      "id": "ai-8807b329849b",
-      "start": "2026-12-17T09:00:00+08:00",
-      "impact": "medium",
-      "title": "Zcash升级启用抗量子支付",
-      "note": "新闻称Zcash下一次升级预计12月17日上线,新增可选的抗量子签名透明地址类型,持有者可自行转移资金。已记录事件为12月19日的NU8升级,日期不同,故单独列出。需留意升级时间是否变动,以及约1200万ZEC可能迁移带来的链上波动。\n（新闻未给出具体时间，按当天 09:00 提醒）",
-      "detail": "",
-      "link": "https://cryptoslate.com/zcash-activates-quantum-protection-but-roughly-12-million-zec-may-need-to-move/",
-      "source": "news"
-    },
-    {
-      "id": "ai-a794900e280f",
-      "start": "2026-12-17T09:00:00+08:00",
-      "impact": "medium",
-      "title": "美光科技公布财报",
-      "note": "美光宣布最高350亿美元股票回购,并将于12月17日发布财报。作为AI存储芯片龙头,其业绩与指引将影响纳斯达克及AI概念板块情绪,进而传导至BTC等风险资产。需警惕指引不及预期,以及当前市场对AI估值和增长放缓的担忧。新闻未写明具体公布时间。\n（新闻未给出具体时间，按当天 09:00 提醒）",
-      "detail": "",
-      "link": "https://cryptobriefing.com/micron-35-billion-share-buyback-earnings/",
-      "source": "news"
-    },
-    {
-      "id": "ff-202612171330-usd-philly-fed-manufacturing-index",
-      "start": "2026-12-17T21:30:00+08:00",
-      "impact": "medium",
-      "title": "🇺🇸 美国12月费城联储制造业指数",
-      "note": "衡量费城联储辖区制造业活动景气度，预期12.3，高于前值6.3，意味着制造业扩张动能改善。若实际值高于预期，支持美元偏强、对风险资产(美股、BTC)中性偏压；若大幅不及预期，可能引发经济放缓担忧，利好降息预期、短期或提振BTC等风险资产，但也可能伴随避险情绪升温压低股市。",
-      "detail": "Philly Fed Manufacturing Index | 预期 12.3 | 前值 6.3",
-      "link": "",
-      "source": "calendar"
-    },
     {
       "id": "ff-202612180330-jpy-boj-policy-rate",
       "start": "2026-12-18T11:30:00+08:00",
@@ -112,6 +82,76 @@
       "source": "news"
     },
     {
+      "id": "ff-202612221500-usd-cb-consumer-confidence",
+      "start": "2026-12-22T23:00:00+08:00",
+      "impact": "medium",
+      "title": "🇺🇸 美国12月消费者信心指数",
+      "note": "该指数反映美国消费者对经济与就业前景的信心，预期101.6低于前值103.3，显示信心边际走弱。若数据不及预期，可能强化经济放缓与降息预期，短期利空美元、提振美股与BTC等风险资产；若大幅超预期则可能推迟降息，压制风险偏好，需警惕数据大幅偏离预期引发的剧烈波动。",
+      "detail": "CB Consumer Confidence | 预期 101.6 | 前值 103.3",
+      "link": "",
+      "source": "calendar"
+    },
+    {
+      "id": "ff-202612231330-usd-core-pce-price-index-m-m",
+      "start": "2026-12-23T21:30:00+08:00",
+      "impact": "high",
+      "title": "🇺🇸 美国11月核心PCE物价指数月率",
+      "note": "核心PCE是美联储最关注的通胀指标，预期0.2%低于前值0.3%，若符合或低于预期将强化通胀降温、降息预期升温，利好美元走软、提振美股与BTC等风险资产；若超预期上行，则可能打击降息预期，引发美元走强与风险资产承压，需警惕数据意外走高。",
+      "detail": "Core PCE Price Index m/m | 预期 0.2% | 前值 0.3%",
+      "link": "",
+      "source": "calendar"
+    },
+    {
+      "id": "ff-202612231330-usd-final-gdp-q-q",
+      "start": "2026-12-23T21:30:00+08:00",
+      "impact": "high",
+      "title": "🇺🇸 美国三季度GDP终值年化季率",
+      "note": "该数据为经济增速的最终修正值，预期维持4.3%与前值一致，显示经济增长韧性。若与预期一致市场反应有限；若上修则强化经济强劲、推迟降息预期，利好美元、压制BTC等风险资产；若下修则相反，需关注是否伴随其他分项数据大幅调整。",
+      "detail": "Final GDP q/q | 预期 4.3% | 前值 4.3%",
+      "link": "",
+      "source": "calendar"
+    },
+    {
+      "id": "ff-202612231330-usd-final-gdp-price-index-q-q",
+      "start": "2026-12-23T21:30:00+08:00",
+      "impact": "medium",
+      "title": "🇺🇸 美国三季度GDP物价指数终值季率",
+      "note": "该指标衡量GDP平减物价变化，预期与前值均为1.9%，显示通胀压力基本稳定，为通胀走势的补充参考。若与预期一致市场反应有限；若明显偏离，可能与同日公布的核心PCE数据共同影响美联储政策预期，进而波及美元及BTC等风险资产，需结合PCE数据综合判断。",
+      "detail": "Final GDP Price Index q/q | 预期 1.9% | 前值 1.9%",
+      "link": "",
+      "source": "calendar"
+    },
+    {
+      "id": "ff-202612240105-jpy-boj-gov-ueda-speaks",
+      "start": "2026-12-24T09:05:00+08:00",
+      "impact": "high",
+      "title": "🇯🇵 日本央行行长植田讲话",
+      "note": "市场将重点关注植田和男对后续加息节奏与日元政策的表态。若措辞偏鹰派，可能推动日元走强、引发套息交易平仓压力，波及美股与BTC等风险资产下跌；若偏鸽派则缓解加息担忧、利好风险资产。需警惕其言论引发日元汇率与全球风险偏好的剧烈波动。",
+      "detail": "BOJ Gov Ueda Speaks | 预期 - | 前值 -",
+      "link": "",
+      "source": "calendar"
+    },
+    {
+      "id": "ff-202612242330-jpy-tokyo-core-cpi-y-y",
+      "start": "2026-12-25T07:30:00+08:00",
+      "impact": "medium",
+      "title": "🇯🇵 日本12月东京核心CPI年率",
+      "note": "东京CPI被视为全国通胀的先行指标，预期3.2%高于前值2.9%，显示通胀压力有所升温。若数据超预期，将强化日本央行进一步收紧政策的预期，可能推升日元、压制美元及BTC等风险资产；若不及预期则减轻紧缩担忧，需警惕数据大幅偏离引发日元汇率急动。",
+      "detail": "Tokyo Core CPI y/y | 预期 3.2% | 前值 2.9%",
+      "link": "",
+      "source": "calendar"
+    },
+    {
+      "id": "ai-97cb76a67d60",
+      "start": "2026-12-25T09:00:00+08:00",
+      "impact": "medium",
+      "title": "富兰克林邓普顿BENJI圣诞节可流通",
+      "note": "tZERO与富兰克林邓普顿达成新分销协议，其代币化货币基金BENJI将于圣诞节（12月25日）向合格合作伙伴客户开放流通，但现金赎回仍受基金交易时间及中介机构截止时间限制。该事件反映代币化基金市场扩容，利好RWA赛道情绪，但对加密货币大盘影响有限，需关注实际赎回流动性是否顺畅。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptoslate.com/franklin-templetons-benji-fund-has-a-new-distribution-deal-when-can-investors-cash-out/",
+      "source": "news"
+    },
+    {
       "id": "ai-55af222c49d5",
       "start": "2026-12-25T09:00:00+08:00",
       "impact": "high",
@@ -129,6 +169,26 @@
       "note": "去中心化AI网络Bittensor已部署抗量子签名算法并增加紧急'kill switch'功能，完成核心基础设施的量子威胁防护，且TAO持币者无需迁移钱包。此举为AI+加密领域提供安全示范，或提振市场对AI代币板块的信心。需注意该措施是否引发其他AI项目跟进，以及对TAO价格和生态采用率的实际影响。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "https://cryptobriefing.com/bittensor-adds-quantum-resistant-signatures-emergency-kill-switch/",
+      "source": "news"
+    },
+    {
+      "id": "ai-f0149a60efb0",
+      "start": "2027-01-01T09:00:00+08:00",
+      "impact": "medium",
+      "title": "法国比特币提现新规1月1日生效",
+      "note": "法国税务新规将于1月1日对现有客户的申报生效，持牌服务商需在两次提醒及60天窗口后才可冻结相关比特币交易。该规定可能影响法国用户的提现与交易自由，需警惕因申报不合规导致账户被临时冻结，进而引发用户恐慌性操作或短期流动性扰动。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptoslate.com/frances-year-end-tax-id-check-can-put-bitcoin-trades-on-hold/",
+      "source": "news"
+    },
+    {
+      "id": "ai-e46d7b2c0f1f",
+      "start": "2027-01-01T09:00:00+08:00",
+      "impact": "high",
+      "title": "Coinbase比特币出售或遭24%预扣税",
+      "note": "美国税务新规自1月1日起生效，Coinbase等交易所可能对部分用户出售比特币的款项预扣24%，即便是亏损卖出也可能被扣，影响大量美国散户交易者。该规定可能在新年初引发集中抛售或提前变现行为，增加比特币短期波动，需关注用户应对及交易所执行细节是否有变化。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptoslate.com/coinbase-could-block-your-first-bitcoin-sale-of-2027/",
       "source": "news"
     }
   ]
