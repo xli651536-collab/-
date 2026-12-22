@@ -25,6 +25,8 @@ jobs:
   send-digest:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
 
     steps:
       - name: 检出代码
@@ -52,9 +54,8 @@ jobs:
       - name: 生成并发送简报
         if: steps.check.outputs.skip != 'true'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: https://kitool.ai
-          CLAUDE_MODELS: claude-sonnet-5,claude-sonnet-4-6,claude-opus-4-6
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_MODELS: deepseek-flash
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
@@ -84,6 +85,7 @@ jobs:
 
   deploy-pages:
     needs: send-digest
+    if: needs.send-digest.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
