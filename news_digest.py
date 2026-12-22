@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 每日加密货币 & 投资新闻简报
-- 每天：过去 24 小时新闻 + 今日重要经济事件 + BTC/ETH/SOL/XRP 行情 → Claude 总结 → 邮件发送
+- 每天：过去 24 小时新闻 + 今日重要经济事件 + BTC/ETH/SOL/XRP 行情 → DeepSeek 总结 → 邮件发送
 - 周一：在日报后面附上周报（基于 archive/ 中过去 7 天的日报存档）
 - 每天：生成 events/events.json（经济日历 + 新闻中的重要日程），供桌面日历程序同步提醒
 """
@@ -34,9 +34,9 @@ IS_MONDAY = NOW.weekday() == 0 or os.environ.get("FORCE_WEEKLY", "").lower() == 
 ARCHIVE_DIR = Path("archive")
 EVENTS_FILE = Path("events/events.json")
 
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-BASE_URL = (os.environ.get("ANTHROPIC_BASE_URL") or "https://kitool.ai").strip().rstrip("/")
-MODELS = [m.strip() for m in (os.environ.get("CLAUDE_MODELS") or "claude-sonnet-5").split(",") if m.strip()]
+API_KEY = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+BASE_URL = (os.environ.get("DEEPSEEK_BASE_URL") or "https://api.deepseek.com/anthropic").strip().rstrip("/")
+MODELS = [m.strip() for m in (os.environ.get("DEEPSEEK_MODELS") or "deepseek-flash,deepseek-v4-pro").split(",") if m.strip()]
 
 MAIL_USER = os.environ.get("MAIL_USER", "").strip()
 MAIL_PASS = os.environ.get("MAIL_PASS", "").strip()
@@ -209,7 +209,7 @@ def format_news(news: dict) -> str:
     return "\n".join(parts)
 
 
-# ==================== Claude ====================
+# ==================== DeepSeek ====================
 
 SYSTEM_PROMPT = """你是一位资深的加密货币与宏观投资分析师，为中文读者撰写每日投资简报。
 要求：
@@ -224,7 +224,7 @@ SYSTEM_PROMPT = """你是一位资深的加密货币与宏观投资分析师，�
 - 结尾加一行免责声明：以上内容仅供参考，不构成投资建议"""
 
 
-def call_claude(prompt: str, max_tokens: int, system: str = SYSTEM_PROMPT) -> str | None:
+def call_llm(prompt: str, max_tokens: int, system: str = SYSTEM_PROMPT) -> str | None:
     url = BASE_URL + ("/messages" if BASE_URL.endswith("/v1") else "/v1/messages")
     headers = {
         "x-api-key": API_KEY,
@@ -239,6 +239,7 @@ def call_claude(prompt: str, max_tokens: int, system: str = SYSTEM_PROMPT) -> st
                 r = requests.post(url, headers=headers, timeout=300, json={
                     "model": model,
                     "max_tokens": max_tokens,
+                    "thinking": {"type": "disabled"},
                     "system": system,
                     "messages": [{"role": "user", "content": prompt}],
                 })
@@ -336,7 +337,7 @@ def load_week_history() -> str:
 
 
 def fallback_digest(news: dict, prices: str, calendar: str) -> str:
-    """Claude 调用失败时，发送原始资料，保证每天都能收到邮件"""
+    """模型调用失败时，发送原始资料，保证每天都能收到邮件"""
     parts = ["> ⚠️ 今日 AI 总结失败，以下为原始资料\n", "## 📊 行情", prices.replace("\n", "  \n"),
              "## 📅 未来 24 小时经济日历", calendar.replace("\n", "  \n")]
     for category, items in news.items():
@@ -433,7 +434,7 @@ def parse_json_reply(text: str | None) -> dict:
 
 
 def clean_news_events(items: list) -> list:
-    """校验 Claude 提取的新闻事件，丢弃日期不合理的条目"""
+    """校验模型提取的新闻事件，丢弃日期不合理的条目"""
     result = []
     for it in items if isinstance(items, list) else []:
         try:
@@ -468,7 +469,7 @@ def update_events_file(calendar_events: list | None, news: dict) -> None:
     cal_items = upcoming_calendar_items(calendar_events or [])
     known_news = [e for e in old.values() if e.get("source") == "news" and e["start"] >= NOW.isoformat()]
 
-    reply = parse_json_reply(call_claude(build_events_prompt(cal_items, news, known_news),
+    reply = parse_json_reply(call_llm(build_events_prompt(cal_items, news, known_news),
                                          max_tokens=8000, system=EVENTS_SYSTEM_PROMPT))
     enrich = {c.get("id"): c for c in reply.get("calendar", []) if isinstance(c, dict)}
 
@@ -480,7 +481,7 @@ def update_events_file(calendar_events: list | None, news: dict) -> None:
             "id": it["id"],
             "start": it["time"].isoformat(),
             "impact": it["impact"],
-            # Claude 失败时沿用上次的中文标题和注意事项
+            # 模型失败时沿用上次的中文标题和注意事项
             "title": f"{flag} {e['title']}" if e.get("title") else prev.get("title") or f"{flag} {it['title_en']}",
             "note": e.get("note") or prev.get("note") or "",
             "detail": f"{it['title_en']} | {it['detail']}",
@@ -614,7 +615,7 @@ def update_ics(calendar_events: list | None) -> None:
     except Exception as e:
         print(f"⚠️ 读取 events.json 失败，仅用日历原始数据: {e}")
 
-    # 补入今天和明天的原始日历条目（防止 Claude 提取失败时这两天空白）
+    # 补入今天和明天的原始日历条目（防止模型提取失败时这两天空白）
     tomorrow_end = NOW + timedelta(hours=48)
     if calendar_events:
         for ev in calendar_events:
@@ -673,7 +674,7 @@ hr{border:none;border-top:2px dashed #ccc;margin:32px 0}
 def send_email(subject: str, md_text: str) -> None:
     body_html = markdown.markdown(md_text, extensions=["tables", "sane_lists"])
     html_doc = (f"<html><head><meta charset='utf-8'><style>{EMAIL_CSS}</style></head><body>"
-                f"<div class='box'>{body_html}<div class='footer'>由 GitHub Actions + Claude 自动生成</div></div>"
+                f"<div class='box'>{body_html}<div class='footer'>由 GitHub Actions + DeepSeek 自动生成</div></div>"
                 f"</body></html>")
 
     msg = MIMEMultipart("alternative")
@@ -693,7 +694,7 @@ def send_email(subject: str, md_text: str) -> None:
 # ==================== 主流程 ====================
 
 def main():
-    missing = [k for k, v in {"ANTHROPIC_API_KEY": API_KEY, "MAIL_USER": MAIL_USER,
+    missing = [k for k, v in {"DEEPSEEK_API_KEY": API_KEY, "MAIL_USER": MAIL_USER,
                               "MAIL_PASS": MAIL_PASS, "MAIL_TO": MAIL_TO}.items() if not v]
     if missing:
         sys.exit(f"❌ 缺少 Secrets：{', '.join(missing)}")
@@ -708,7 +709,7 @@ def main():
     calendar_events = fetch_calendar_events()
     calendar_today = format_calendar(calendar_events, whole_week=False)
 
-    daily = call_claude(build_daily_prompt(news, prices, calendar_today), max_tokens=6000)
+    daily = call_llm(build_daily_prompt(news, prices, calendar_today), max_tokens=6000)
     if daily:
         ARCHIVE_DIR.mkdir(exist_ok=True)
         (ARCHIVE_DIR / f"{TODAY}.md").write_text(daily, encoding="utf-8")
@@ -719,7 +720,7 @@ def main():
     subject = f"📰 每日投资简报 {TODAY}"
 
     if IS_MONDAY:
-        weekly = call_claude(build_weekly_prompt(load_week_history(), prices,
+        weekly = call_llm(build_weekly_prompt(load_week_history(), prices,
                                                  format_calendar(calendar_events, whole_week=True)),
                              max_tokens=8000)
         if weekly:
