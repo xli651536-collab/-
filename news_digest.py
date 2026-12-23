@@ -49,13 +49,11 @@ UA = {
 
 RSS_FEEDS = {
     "加密货币": [
-        "https://www.coindesk.com/arc/outboundfeeds/rss/",
         "https://cointelegraph.com/rss",
         "https://decrypt.co/feed",
         "https://www.theblock.co/rss.xml",
         "https://cryptoslate.com/feed/",
         "https://bitcoinmagazine.com/.rss/full/",     # Bitcoin Magazine
-        "https://cryptobriefing.com/feed/",           # Crypto Briefing
         "https://beincrypto.com/feed/",               # BeInCrypto（全球视角）
     ],
     "美国市场与宏观": [
@@ -63,15 +61,14 @@ RSS_FEEDS = {
         "https://www.cnbc.com/id/20910258/device/rss/rss.html",   # CNBC Economy
         "https://feeds.content.dowjones.io/public/rss/mw_topstories",  # MarketWatch
         "https://www.ft.com/?format=rss",             # Financial Times
-        "https://www.bloomberg.com/feeds/podcasts/etf.xml",  # Bloomberg ETF
     ],
     "日本": [
         "https://coinpost.jp/?feed=rss2",             # CoinPost 日本加密
-        "https://www.coindeskjapan.com/feed/",        # CoinDesk Japan
         "https://jp.cointelegraph.com/rss",           # Cointelegraph 日本
-        "https://www3.nhk.or.jp/rss/news/cat5.xml",  # NHK 经济（有时无内容）
+        "https://www.nhk.or.jp/rss/news/cat5.xml",     # NHK 经济（新域名）
     ],
     "中国市场": [
+        "https://dedicated.wallstreetcn.com/rss.xml",              # 华尔街见闻
         "https://www.scmp.com/rss/92/feed",                        # SCMP Business
         "https://www.cnbc.com/id/19832390/device/rss/rss.html",    # CNBC Asia-Pacific
     ],
@@ -83,6 +80,21 @@ RSS_FEEDS = {
 }
 
 COINS = {"bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL", "ripple": "XRP"}
+
+# Telegram 公开频道网页预览（无需登录，只读 t.me/s/<channel> 的公开帖子）
+TELEGRAM_CHANNELS = {
+    "wublock": "吴说区块链",
+    "theblockbeats": "律动 BlockBeats",
+}
+
+# 宏观指标（Yahoo Finance chart 接口，无需 key；取不到就跳过该行）
+MACRO_SYMBOLS = [
+    ("^TNX", "10年期美债收益率", "{:.3f}%"),
+    ("DX-Y.NYB", "美元指数", "{:.2f}"),
+    ("GC=F", "黄金", "${:,.1f}"),
+    ("CL=F", "WTI原油", "${:.2f}"),
+    ("JPY=X", "美元/日元", "{:.2f}"),
+]
 
 
 # ==================== 数据抓取 ====================
@@ -126,16 +138,92 @@ def fetch_news(hours: int, per_category: int = 40) -> dict:
     result = {}
     for category, urls in RSS_FEEDS.items():
         print(f"\n📰 抓取 {category}")
-        seen, items = set(), []
+        seen, per_feed = set(), []
         for url in urls:
+            fresh = []
             for it in fetch_feed(url, since):
                 key = it["title"].lower()
                 if it["title"] and key not in seen:
                     seen.add(key)
-                    items.append(it)
+                    fresh.append(it)
+            if fresh:
+                fresh.sort(key=lambda x: x["pub"], reverse=True)
+                per_feed.append(fresh)
+        # 轮询交错取各源条目，保证每个源都有代表（避免高产源把其它源挤出 per_category 上限）
+        items, idx = [], 0
+        while len(items) < per_category and any(len(f) > idx for f in per_feed):
+            for f in per_feed:
+                if len(f) > idx and len(items) < per_category:
+                    items.append(f[idx])
+            idx += 1
         items.sort(key=lambda x: x["pub"], reverse=True)
-        result[category] = items[:per_category]
+        result[category] = items
+
+    # Telegram 快讯（公开频道网页，先发后核实）
+    print()
+    print("📱 抓取 加密货币快讯（Telegram）")
+    tg_src = [fetch_telegram(ch, name, since) for ch, name in TELEGRAM_CHANNELS.items()]
+    tg = []
+    for i in range(max((len(x) for x in tg_src), default=0)):
+        for lst in tg_src:
+            if i < len(lst) and len(tg) < 25:
+                tg.append(lst[i])
+    if tg:
+        tg.sort(key=lambda x: x["pub"], reverse=True)
+        result["⚡ 加密货币快讯"] = tg
     return result
+
+
+def fetch_telegram(channel: str, name: str, since: datetime) -> list:
+    url = f"https://t.me/s/{channel}"
+    try:
+        r = requests.get(url, headers=UA, timeout=25)
+        r.raise_for_status()
+    except Exception as e:
+        print(f"  ✗ {url}: {e}")
+        return []
+    items = []
+    for m in re.finditer(r'data-post="([^/"]+)/([0-9]+)"(.*?)(?=data-post="|$)', r.text, re.S):
+        block = m.group(3)
+        tm = re.search(r'<time datetime="([^"]+)"', block)
+        tx = re.search(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', block, re.S)
+        if not tm or not tx:
+            continue
+        try:
+            pub = datetime.fromisoformat(tm.group(1)).astimezone(timezone.utc)
+        except Exception:
+            continue
+        if pub < since:
+            continue
+        text = re.sub(r"\s*-\s*链接\s*$", "", clean_text(tx.group(1)))
+        if not text:
+            continue
+        items.append({"title": text[:160], "summary": text[:400],
+                      "link": f"https://t.me/{m.group(1)}/{m.group(2)}",
+                      "source": name, "pub": pub})
+    print(f"  ✓ {name}(Telegram): {len(items)} 条")
+    items.sort(key=lambda x: x["pub"], reverse=True)
+    return items
+
+
+def fetch_macro() -> list:
+    from urllib.parse import quote
+    lines = []
+    for sym, label, fmt in MACRO_SYMBOLS:
+        try:
+            r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(sym, safe='')}",
+                             params={"range": "5d", "interval": "1d"}, headers=UA, timeout=20)
+            r.raise_for_status()
+            meta = r.json()["chart"]["result"][0]["meta"]
+            price = meta.get("regularMarketPrice")
+            if price is None:
+                continue
+            prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+            chg = f" | 较前收 {((price / prev - 1) * 100):+.2f}%" if prev else ""
+            lines.append(f"{label}: {fmt.format(price)}{chg}")
+        except Exception as e:
+            print(f"⚠️ 宏观 {label} 获取失败: {e}")
+    return lines
 
 
 def fetch_prices() -> str:
@@ -162,6 +250,7 @@ def fetch_prices() -> str:
         lines.append(f"恐惧贪婪指数: {d['value']} ({d['value_classification']})")
     except Exception as e:
         print(f"⚠️ 恐惧贪婪指数获取失败: {e}")
+    lines += fetch_macro()
     return "\n".join(lines) or "（行情数据获取失败）"
 
 
@@ -221,6 +310,7 @@ SYSTEM_PROMPT = """你是一位资深的加密货币与宏观投资分析师，�
 - 加密货币：BTC、ETH、SOL、XRP 必须覆盖；其他币种只写真正重大的事件（黑客攻击、ETF、监管、主网升级、暴涨暴跌等）；不限国家，全球的重要加密资讯都要汇总
 - 国际新闻只写对美债收益率、美股、加密货币或中国股市有实际影响的，并说明影响方向；没有就不写
 - 标注"可选"的板块，如果资料里没有相关内容，整个板块（包括标题）直接省略，不要写"暂无"或"无重大消息"
+- 「⚡ 加密货币快讯」来自 Telegram 快讯频道，属先发后核实的第一手消息：只可作线索，写到时注明"（快讯，待核实）"；若正规媒体来源也有报道，以正规来源为准，不要把快讯当已确认事实
 - 结尾加一行免责声明：以上内容仅供参考，不构成投资建议"""
 
 
@@ -265,10 +355,12 @@ def build_daily_prompt(news: dict, prices: str, calendar: str) -> str:
 
 输出结构：
 ## 📊 行情速览
-（Markdown 表格：币种 | 价格 | 24h | 7d；表格下一句话点评恐惧贪婪指数与市场情绪）
+（Markdown 表格：币种 | 价格 | 24h | 7d；表格下另起一行列出资料里有的宏观指标：10年期美债收益率、美元指数、黄金、WTI原油、美元/日元；再下一句话点评恐惧贪婪指数与市场情绪）
 ## 🔥 今日最重要的 3 件事
 ## 🪙 主流币重点
 （BTC / ETH / SOL / XRP 分别 1~3 条，没有重要消息就写"无重大消息"）
+## ⚡ 24小时快讯（可选）
+（来自吴说区块链、律动 BlockBeats 的 Telegram 快讯，从近 24 小时里挑 4~8 条最重要的，每条注明"（快讯，待核实）"；资料里没有就整个省略）
 ## 🌐 其他币种与全球加密行业大事（可选）
 （不限国家；日文等外文资料请翻译成中文）
 ## 🇺🇸 美股与美国宏观
