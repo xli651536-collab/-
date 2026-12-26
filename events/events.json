@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-25T08:20:36+08:00",
+  "updated": "2026-12-26T08:20:34+08:00",
   "events": [
-    {
-      "id": "ff-202612221500-usd-cb-consumer-confidence",
-      "start": "2026-12-22T23:00:00+08:00",
-      "impact": "medium",
-      "title": "🇺🇸 美国12月CB消费者信心指数",
-      "note": "美国谘商会消费者信心指数，预期101.6，低于前值103.3，显示家庭对就业与收入的乐观程度可能回落。数据强于预期利多美元、压制黄金与风险资产；弱于预期则强化降息预期，美股与BTC或短线反弹。需警惕年末流动性偏低导致价格波动放大。",
-      "detail": "CB Consumer Confidence | 预期 101.6 | 前值 103.3",
-      "link": "",
-      "source": "calendar"
-    },
     {
       "id": "ai-8b5ff17d6f62",
       "start": "2026-12-23T09:00:00+08:00",
@@ -172,6 +162,16 @@
       "source": "news"
     },
     {
+      "id": "ai-15e1d6517109",
+      "start": "2027-01-01T09:00:00+08:00",
+      "impact": "medium",
+      "title": "XRP销毁案提案投票门槛",
+      "note": "XRP社区提案拟销毁Ripple约250亿美元持仓，但投票规则使1月1日前无法达到门槛；此后若修改规则，仍可能影响等待完成的托管。需关注Ripple托管解锁节奏与社区投票进展对XRP供应的心理冲击。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptoslate.com/xrps-brutal-year-ends-with-a-proposal-to-destroy-25-billion-of-ripples-holdings/",
+      "source": "news"
+    },
+    {
       "id": "ai-f0149a60efb0",
       "start": "2027-01-01T09:00:00+08:00",
       "impact": "medium",
@@ -209,6 +209,16 @@
       "note": "Zilliqa已冻结原链，预计1月4日左右开放ZIL代币在以太坊上的一比一领取，但卡在智能合约中的余额仍需人工审核，领取时间可能延后。持有者需关注领取入口是否如期开放、合约资产审核进度，并警惕冒充领取页面的钓鱼网站及因链冻结引发的信任与流动性风险。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "https://cryptoslate.com/zilliqas-blockchain-has-frozen-how-can-holders-get-their-zil-back/",
+      "source": "news"
+    },
+    {
+      "id": "ai-7a1488418e91",
+      "start": "2027-01-06T09:00:00+08:00",
+      "impact": "medium",
+      "title": "JPYSC以太坊上线流通",
+      "note": "SBI集团信托型日元稳定币JPYSC将于1月6日在以太坊流通，发行余额325亿日元，并研究以JPYSC结算。该事件利好日元稳定币与RWA叙事，但需留意初期流动性与铸造赎回条件。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://coinpost.jp/?p=753797",
       "source": "news"
     }
   ]
