@@ -1,56 +1,6 @@
 {
-  "updated": "2026-12-26T08:20:34+08:00",
+  "updated": "2026-12-27T08:20:36+08:00",
   "events": [
-    {
-      "id": "ai-8b5ff17d6f62",
-      "start": "2026-12-23T09:00:00+08:00",
-      "impact": "medium",
-      "title": "英伟达派发股息每股0.25美元",
-      "note": "据新闻，英伟达将于23日支付每股0.25美元股息，低于苹果近期股息，但通过代币化股票再投资时余额增长更高。事件本身对币市影响有限，但可作为观察美股分红与代币化股票产品需求的窗口，需注意相关代币化产品的除息与到账时间差异。\n（新闻未给出具体时间，按当天 09:00 提醒）",
-      "detail": "",
-      "link": "https://cointelegraph.jp/markets/nvidia-apple-dividends-stock-tokens-reinvestment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "news"
-    },
-    {
-      "id": "ai-a14b01fccc5c",
-      "start": "2026-12-23T16:30:00+08:00",
-      "impact": "medium",
-      "title": "Upbit上线DIA、GEN、DNA",
-      "note": "韩国最大交易所Upbit将在韩元、BTC、USDT市场上线DIA、GEN、DNA，当地时间17:30即北京时间16:30开盘。消息已推动DIA短时涨超170%，上市后波动剧烈，需警惕冲高回落与流动性不足风险。",
-      "detail": "",
-      "link": "https://t.me/wublock/76975",
-      "source": "news"
-    },
-    {
-      "id": "ff-202612231330-usd-core-pce-price-index-m-m",
-      "start": "2026-12-23T21:30:00+08:00",
-      "impact": "high",
-      "title": "🇺🇸 美国11月核心PCE月率",
-      "note": "美联储最重视的通胀指标，预期0.2%，低于前值0.3%，显示核心物价压力温和回落。若符合预期，将强化明年降息交易，利空美元、利多美股与BTC等风险资产；若高于0.2%，可能引发美债收益率上行与风险资产回调，需警惕盘中剧烈波动。",
-      "detail": "Core PCE Price Index m/m | 预期 0.2% | 前值 0.3%",
-      "link": "",
-      "source": "calendar"
-    },
-    {
-      "id": "ff-202612231330-usd-final-gdp-q-q",
-      "start": "2026-12-23T21:30:00+08:00",
-      "impact": "high",
-      "title": "🇺🇸 美国第三季度GDP终值",
-      "note": "终值反映美国三季度经济增速，预期与前值均为4.3%，属强劲扩张。若上修，可能推迟降息预期、支撑美元并给美股和BTC带来压力；若下修，则缓解紧俏预期、利好风险资产。终值通常修正有限，但与本轮高利率环境下的政策解读叠加，仍是重要参考。",
-      "detail": "Final GDP q/q | 预期 4.3% | 前值 4.3%",
-      "link": "",
-      "source": "calendar"
-    },
-    {
-      "id": "ff-202612231330-usd-final-gdp-price-index-q-q",
-      "start": "2026-12-23T21:30:00+08:00",
-      "impact": "medium",
-      "title": "🇺🇸 美国GDP价格指数终值",
-      "note": "衡量GDP平减指数，预期与前值均为1.9%，属中影响数据。若降幅超预期，暗示通胀压力放缓，利好美股与BTC；若上修则可能强化紧缩预期、推高美元。该数据与核心PCE同刻公布，需警惕多重数据叠加带来的短时剧烈波动。",
-      "detail": "Final GDP Price Index q/q | 预期 1.9% | 前值 1.9%",
-      "link": "",
-      "source": "calendar"
-    },
     {
       "id": "ai-6ecd691fcf0f",
       "start": "2026-12-24T09:00:00+08:00",
@@ -122,6 +72,16 @@
       "source": "news"
     },
     {
+      "id": "ai-b603681c3d7c",
+      "start": "2026-12-28T14:00:00+08:00",
+      "impact": "medium",
+      "title": "BTCBOX日元出金截止",
+      "note": "日本BTCBOX交易所年内日元出金申请截止为12月28日下午2点（北京时间，按日本时间15点换算），其他国内交易所期限各异。年末流动性薄且日元结算跨年，出金延迟或引发短期抛压，持有日元的投资者需提前安排。",
+      "detail": "",
+      "link": "https://cointelegraph.jp/news/japan-crypto-exchanges-yen-withdrawal-deadlines-new-year-2026-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "news"
+    },
+    {
       "id": "ai-7a7c929b3059",
       "start": "2026-12-30T09:00:00+08:00",
       "impact": "medium",
@@ -142,6 +102,16 @@
       "source": "news"
     },
     {
+      "id": "ai-53aa31d1ca61",
+      "start": "2026-12-31T09:00:00+08:00",
+      "impact": "medium",
+      "title": "CME比特币期货周末保证金截止",
+      "note": "清算CME比特币期货的机构须在12月31日截止前为周末交易补足保证金，周四保证金却缺少周末划转的抵押品。资金收紧可能压低流动性、放大节假日期货与现货价差及波动，需防平仓压力。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cryptoslate.com/firms-clearing-cme-bitcoin-futures-must-fund-weekend-trades-by-new-years-eve/",
+      "source": "news"
+    },
+    {
       "id": "ai-428ff72ce2b2",
       "start": "2026-12-31T09:00:00+08:00",
       "impact": "medium",
@@ -159,6 +129,16 @@
       "note": "新闻称若报税宽限于12月31日结束，经纪商出售时掌握的成本基础指引将决定美国投资者按先进先出等规则确认资本利得还是亏损。年末可能引发税务驱动的调仓与抛售，需关注成本基础结转与申报影响。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "",
+      "source": "news"
+    },
+    {
+      "id": "ai-39dfe339116e",
+      "start": "2027-01-01T09:00:00+08:00",
+      "impact": "medium",
+      "title": "币安部分用户账户迁至不丹",
+      "note": "币安将于1月1日把部分用户账户迁至不丹公司，但当地监管登记册尚未列明该公司，牌照问题悬而未决。账户合约主体变更或影响部分用户合规与资金归属，需留意公告确认迁移范围和风险。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://beincrypto.com/binance-bhutan-users-contract-license-register/",
       "source": "news"
     },
     {
