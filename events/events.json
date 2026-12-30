@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-29T08:20:34+08:00",
+  "updated": "2026-12-30T08:20:39+08:00",
   "events": [
-    {
-      "id": "ai-90a0b2607a15",
-      "start": "2026-12-26T09:00:00+08:00",
-      "impact": "medium",
-      "title": "比特币挖矿难度或再次下调",
-      "note": "新闻称约12月26日将迎来第二次难度下调，矿工在同等电费下可多挖近6%的BTC，缓解矿工盈利压力并利好矿企，也可能略增抛压。该日期为新闻估计、未给具体时间，需以链上实际调整为准确认。\n（新闻未给出具体时间，按当天 09:00 提醒）",
-      "detail": "",
-      "link": "",
-      "source": "news"
-    },
     {
       "id": "ai-43b32867bec8",
       "start": "2026-12-27T09:00:00+08:00",
@@ -56,7 +46,7 @@
       "start": "2026-12-31T03:00:00+08:00",
       "impact": "high",
       "title": "🇺🇸 美联储12月会议纪要",
-      "note": "公布12月FOMC会议纪要，无预期与前值，重点看决策者对明年降息路径、通胀黏性和贸易冲击的分歧。若措辞偏鹰、强调进一步收紧，美元或走强，美股与BTC等风险资产承压；若提及经济下行风险，则可能提振风险偏好。年末流动性偏低，需警惕盘中剧烈波动。",
+      "note": "北京时间12月31日03:00公布12月FOMC会议纪要，无预期和前值。当前美债收益率走高、标普现死叉，纪要若偏鹰将再推升美元、压制美股与BTC；若强调降息路径则风险资产或反弹。圣诞后流动性偏薄，短线波动易被放大。",
       "detail": "FOMC Meeting Minutes | 预期 - | 前值 -",
       "link": "",
       "source": "calendar"
@@ -162,6 +152,16 @@
       "source": "news"
     },
     {
+      "id": "ai-6b122569908d",
+      "start": "2027-01-03T09:00:00+08:00",
+      "impact": "medium",
+      "title": "民主党接管美国国会",
+      "note": "民主党将于1月3日接管国会，随后展开AI安全等监管议程，可能影响科技股与加密监管预期。短期政策不确定性或压制风险偏好，关注国会听证、立法草案及后续预算博弈对市场的扰动。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+      "source": "news"
+    },
+    {
       "id": "ai-505576555370",
       "start": "2027-01-04T09:00:00+08:00",
       "impact": "medium",
@@ -202,6 +202,16 @@
       "source": "news"
     },
     {
+      "id": "ai-51b81e2b84eb",
+      "start": "2027-01-07T09:00:00+08:00",
+      "impact": "high",
+      "title": "以太坊升级暂停认证者罚没",
+      "note": "以太坊将于1月7日升级，暂停attester slashing以保护验证者免受大规模罚没，并为抗量子签名过渡铺路。若升级延期或客户端兼容出问题，可能引发质押与ETH波动；同时暂停罚没或抬高作恶成本门槛，需关注节点与Lido相关规则变化。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "news"
+    },
+    {
       "id": "ai-c5ade086808a",
       "start": "2027-01-11T09:00:00+08:00",
       "impact": "medium",
@@ -209,6 +219,16 @@
       "note": "Lido贡献者提议将核心质押验证者签名由BLS迁至抗量子leanXMSS密钥，配合以太坊预计2027上半年的Izar分叉，DAO定于1月11日启动首次投票。若推进，将影响stETH质押基础设施与以太坊抗量子叙事；投票结果和后续二次投票值得关注，但短期价格影响或有限。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "https://t.me/wublock/77242",
+      "source": "news"
+    },
+    {
+      "id": "ai-def24579beb9",
+      "start": "2027-01-12T09:00:00+08:00",
+      "impact": "medium",
+      "title": "Save协议借款偿还截止",
+      "note": "Solana借贷协议Save（原Solend）停止运营，用户须在1月12日前偿还贷款，逾期仓位将被关闭；前端3月1日下线，之后仅可链上操作。涉及资金需提前安排，若集中平仓或带来SOL与借贷资产短期抛压，注意资产安全与操作截止。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://t.me/wublock/77315",
       "source": "news"
     }
   ]
