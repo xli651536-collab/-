@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-30T08:20:39+08:00",
+  "updated": "2026-12-31T08:20:33+08:00",
   "events": [
-    {
-      "id": "ai-43b32867bec8",
-      "start": "2026-12-27T09:00:00+08:00",
-      "impact": "medium",
-      "title": "巴西安斯推出抗量子签名与紧急终止开关",
-      "note": "去中心化AI网络Bittensor已部署抗量子签名算法并增加紧急'kill switch'功能，完成核心基础设施的量子威胁防护，且TAO持币者无需迁移钱包。此举为AI+加密领域提供安全示范，或提振市场对AI代币板块的信心。需注意该措施是否引发其他AI项目跟进，以及对TAO价格和生态采用率的实际影响。\n（新闻未给出具体时间，按当天 09:00 提醒）",
-      "detail": "",
-      "link": "https://cryptobriefing.com/bittensor-adds-quantum-resistant-signatures-emergency-kill-switch/",
-      "source": "news"
-    },
     {
       "id": "ai-b603681c3d7c",
       "start": "2026-12-28T14:00:00+08:00",
@@ -192,6 +182,16 @@
       "source": "news"
     },
     {
+      "id": "ai-8b794b132914",
+      "start": "2027-01-05T09:00:00+08:00",
+      "impact": "medium",
+      "title": "CFTC就个股永续合约叫停提起上诉期限",
+      "note": "美国联邦法官应纽约法院诉讼叫停Kalshi、Coinbase Derivatives与Bitnomial的单一个股永续合约上线；CFTC主席Selig承诺上诉，机构须在1月5日前采取行动。美国市场个股永续与高杠杆衍生品前景取决于此。若上诉成功可能重新开放交易，利好在美衍生品业务；若延宕，相关创新与流动性将被压抑，注意监管与司法进展。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://bitcoinmagazine.com/news/cftc-chairman-michael-selig-vows-to-appeal",
+      "source": "news"
+    },
+    {
       "id": "ai-7a1488418e91",
       "start": "2027-01-06T09:00:00+08:00",
       "impact": "medium",
@@ -209,6 +209,16 @@
       "note": "以太坊将于1月7日升级，暂停attester slashing以保护验证者免受大规模罚没，并为抗量子签名过渡铺路。若升级延期或客户端兼容出问题，可能引发质押与ETH波动；同时暂停罚没或抬高作恶成本门槛，需关注节点与Lido相关规则变化。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "news"
+    },
+    {
+      "id": "ai-2db70f5d3f99",
+      "start": "2027-01-11T09:00:00+08:00",
+      "impact": "medium",
+      "title": "Lido抗量子迁移提案投票开始",
+      "note": "以太坊大型更新Isar在即，Lido提出允许运营者注册新加密密钥，1月11日开始投票，实际启用仍需二次投票。此举意在推进质押密钥向后量子安全迁移，提升质押持仓长期安全与ETH生态信心。若投票推迟或争议大，可能引发LST信任波动；需关注治理进展与ETH质押生态资金流向。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cointelegraph.jp/news/lido-january-vote-post-quantum-staking-transition",
       "source": "news"
     },
     {
