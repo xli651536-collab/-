@@ -1,16 +1,6 @@
 {
-  "updated": "2026-12-31T08:20:33+08:00",
+  "updated": "2027-01-01T08:20:33+08:00",
   "events": [
-    {
-      "id": "ai-b603681c3d7c",
-      "start": "2026-12-28T14:00:00+08:00",
-      "impact": "medium",
-      "title": "BTCBOX日元出金截止",
-      "note": "日本BTCBOX交易所年内日元出金申请截止为12月28日下午2点（北京时间，按日本时间15点换算），其他国内交易所期限各异。年末流动性薄且日元结算跨年，出金延迟或引发短期抛压，持有日元的投资者需提前安排。",
-      "detail": "",
-      "link": "https://cointelegraph.jp/news/japan-crypto-exchanges-yen-withdrawal-deadlines-new-year-2026-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "news"
-    },
     {
       "id": "ai-7a7c929b3059",
       "start": "2026-12-30T09:00:00+08:00",
@@ -69,6 +59,26 @@
       "note": "新闻称若报税宽限于12月31日结束，经纪商出售时掌握的成本基础指引将决定美国投资者按先进先出等规则确认资本利得还是亏损。年末可能引发税务驱动的调仓与抛售，需关注成本基础结转与申报影响。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "",
+      "source": "news"
+    },
+    {
+      "id": "ai-cb98a70e4d10",
+      "start": "2027-01-01T08:00:00+08:00",
+      "impact": "medium",
+      "title": "Hyperliquid援助基金收USDC收益",
+      "note": "Hyperliquid援助基金预计1月1日收到1375万美元USDC，可用于回购约19.3万枚HYPE，可能短期支撑HYPE价格。需关注回购节奏及市场反应。",
+      "detail": "",
+      "link": "https://t.me/wublock/77443",
+      "source": "news"
+    },
+    {
+      "id": "ai-b2ca60ca87d7",
+      "start": "2027-01-01T09:00:00+08:00",
+      "impact": "medium",
+      "title": "XRP托管解锁10亿枚",
+      "note": "Ripple持有的10亿枚XRP于1月1日解锁，历史上12次中仅6次在次日晨间下跌，影响不确定。需关注是否引发抛售压力及交易所订单流变化。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cointelegraph.jp/markets/xrp-ripple-january-2027-billion-escrow-unlock-12-months-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "news"
     },
     {
@@ -229,6 +239,16 @@
       "note": "Lido贡献者提议将核心质押验证者签名由BLS迁至抗量子leanXMSS密钥，配合以太坊预计2027上半年的Izar分叉，DAO定于1月11日启动首次投票。若推进，将影响stETH质押基础设施与以太坊抗量子叙事；投票结果和后续二次投票值得关注，但短期价格影响或有限。\n（新闻未给出具体时间，按当天 09:00 提醒）",
       "detail": "",
       "link": "https://t.me/wublock/77242",
+      "source": "news"
+    },
+    {
+      "id": "ai-32c543a45289",
+      "start": "2027-01-12T09:00:00+08:00",
+      "impact": "medium",
+      "title": "Solana借贷Save解算",
+      "note": "Solana生态借贷服务Save因约1万美元损失宣布关闭，新借款已暂停，1月12日解算剩余交易，用户提现截止3月1日。需警惕生态连锁反应。\n（新闻未给出具体时间，按当天 09:00 提醒）",
+      "detail": "",
+      "link": "https://cointelegraph.jp/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "news"
     },
     {
